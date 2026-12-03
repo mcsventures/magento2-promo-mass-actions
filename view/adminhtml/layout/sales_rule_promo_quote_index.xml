@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="adminhtml.block.promo.quote.grid">
+            <block class="Magento\Backend\Block\Widget\Grid\Massaction" name="mconnect.promomass.cart.massaction" as="grid.massaction">
+                <arguments>
+                    <argument name="massaction_id_field" xsi:type="string">rule_id</argument>
+                    <argument name="massaction_id_filter" xsi:type="string">main_table.rule_id</argument>
+                    <argument name="form_field_name" xsi:type="string">rule_ids</argument>
+                    <argument name="use_select_all" xsi:type="string">1</argument>
+                    <argument name="options" xsi:type="array">
+                        <item name="mcm_enable" xsi:type="array">
+                            <item name="label" xsi:type="string" translate="true">Enable</item>
+                            <item name="url" xsi:type="string">mconnect_promomass/cart/massEnable</item>
+                            <item name="confirm" xsi:type="string" translate="true">Set the selected cart price rules to Active?</item>
+                            <item name="visible" xsi:type="object">Mconnect\PromoMassActions\Model\Massaction\CartStatusVisibility</item>
+                        </item>
+                        <item name="mcm_disable" xsi:type="array">
+                            <item name="label" xsi:type="string" translate="true">Disable</item>
+                            <item name="url" xsi:type="string">mconnect_promomass/cart/massDisable</item>
+                            <item name="confirm" xsi:type="string" translate="true">Set the selected cart price rules to Inactive?</item>
+                            <item name="visible" xsi:type="object">Mconnect\PromoMassActions\Model\Massaction\CartStatusVisibility</item>
+                        </item>
+                        <item name="mcm_delete" xsi:type="array">
+                            <item name="label" xsi:type="string" translate="true">Delete</item>
+                            <item name="url" xsi:type="string">mconnect_promomass/cart/massDelete</item>
+                            <item name="confirm" xsi:type="string" translate="true">Delete the selected cart price rules? This cannot be undone.</item>
+                            <item name="visible" xsi:type="object">Mconnect\PromoMassActions\Model\Massaction\CartDeleteVisibility</item>
+                        </item>
+                        <item name="mcm_duplicate" xsi:type="array">
+                            <item name="label" xsi:type="string" translate="true">Duplicate</item>
+                            <item name="url" xsi:type="string">mconnect_promomass/cart/massDuplicate</item>
+                            <item name="confirm" xsi:type="string" translate="true">Create an inactive copy of each selected rule?</item>
+                            <item name="visible" xsi:type="object">Mconnect\PromoMassActions\Model\Massaction\CartDuplicateVisibility</item>
+                        </item>
+                    </argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

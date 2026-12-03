@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <mconnect_promo_mass_actions>
+            <cart_rules>
+                <enabled>0</enabled>
+            </cart_rules>
+            <catalog_rules>
+                <enabled>0</enabled>
+            </catalog_rules>
+            <general>
+                <max_items>50</max_items>
+                <log_actions>1</log_actions>
+            </general>
+        </mconnect_promo_mass_actions>
+    </default>
+</config>

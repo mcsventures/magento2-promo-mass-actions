@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Mconnect\PromoMassActions\Model\Massaction\CartStatusVisibility" type="Mconnect\PromoMassActions\Model\Massaction\Visibility">
+        <arguments>
+            <argument name="ruleType" xsi:type="string">cart</argument>
+            <argument name="resource" xsi:type="string">Mconnect_PromoMassActions::cart_status</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Mconnect\PromoMassActions\Model\Massaction\CartDeleteVisibility" type="Mconnect\PromoMassActions\Model\Massaction\Visibility">
+        <arguments>
+            <argument name="ruleType" xsi:type="string">cart</argument>
+            <argument name="resource" xsi:type="string">Mconnect_PromoMassActions::cart_delete</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Mconnect\PromoMassActions\Model\Massaction\CartDuplicateVisibility" type="Mconnect\PromoMassActions\Model\Massaction\Visibility">
+        <arguments>
+            <argument name="ruleType" xsi:type="string">cart</argument>
+            <argument name="resource" xsi:type="string">Mconnect_PromoMassActions::cart_duplicate</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Mconnect\PromoMassActions\Model\Massaction\CatalogStatusVisibility" type="Mconnect\PromoMassActions\Model\Massaction\Visibility">
+        <arguments>
+            <argument name="ruleType" xsi:type="string">catalog</argument>
+            <argument name="resource" xsi:type="string">Mconnect_PromoMassActions::catalog_status</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Mconnect\PromoMassActions\Model\Massaction\CatalogDeleteVisibility" type="Mconnect\PromoMassActions\Model\Massaction\Visibility">
+        <arguments>
+            <argument name="ruleType" xsi:type="string">catalog</argument>
+            <argument name="resource" xsi:type="string">Mconnect_PromoMassActions::catalog_delete</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Mconnect\PromoMassActions\Model\Massaction\CatalogDuplicateVisibility" type="Mconnect\PromoMassActions\Model\Massaction\Visibility">
+        <arguments>
+            <argument name="ruleType" xsi:type="string">catalog</argument>
+            <argument name="resource" xsi:type="string">Mconnect_PromoMassActions::catalog_duplicate</argument>
+        </arguments>
+    </virtualType>
+</config>
