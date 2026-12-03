@@ -25,22 +25,28 @@ Magento 2.4.9 added catalog rule controllers named `MassActivate`, `MassDeactiva
 - Writes one line per action to `var/log/mconnect_promo_mass_actions.log`: admin username, action, rule IDs and the result.
 
 <!-- mcm-screenshots:start -->
+## Video guide
+
+[![Promo Mass Actions for Magento 2 video guide](docs/guide-poster.jpg)](docs/guide.mp4)
+
+Click the image to watch the video guide (MP4).
+
 ## Screenshots
 
-![Promo Mass Actions for Magento 2: Cart rules grid actions](docs/cart-rules-grid-actions.png)
-*Cart rules grid actions*
+![Promo Mass Actions for Magento 2: Checkboxes and an Actions menu on Cart Price Rules](docs/cart-rules-grid-actions.png)
+*Checkboxes and an Actions menu on Cart Price Rules* The module adds row checkboxes and an Actions menu with Enable, Disable, Duplicate and Delete to the Cart Price Rules grid, so you can change many promotions in one step.
 
-![Promo Mass Actions for Magento 2: Delete confirm](docs/delete-confirm.png)
-*Delete confirm*
+![Promo Mass Actions for Magento 2: Delete asks first](docs/delete-confirm.png)
+*Delete asks first* Every action opens a confirm dialog before anything changes. For Delete the dialog says plainly that it cannot be undone.
 
-![Promo Mass Actions for Magento 2: Duplicate result](docs/duplicate-result.png)
-*Duplicate result*
+![Promo Mass Actions for Magento 2: Duplicate makes an inactive copy](docs/duplicate-result.png)
+*Duplicate makes an inactive copy* Duplicate copies a rule with its conditions, discount, labels and groups. The copy gets (copy) in its name, a -COPY coupon code and starts inactive.
 
-![Promo Mass Actions for Magento 2: Catalog rules disabled](docs/catalog-rules-disabled.png)
-*Catalog rules disabled*
+![Promo Mass Actions for Magento 2: The same actions for Catalog Price Rules](docs/catalog-rules-disabled.png)
+*The same actions for Catalog Price Rules* Catalog Price Rules get the same menu. After a change, Magento's own notice reminds you to apply the rules so prices update.
 
-![Promo Mass Actions for Magento 2: Settings](docs/settings.png)
-*Settings*
+![Promo Mass Actions for Magento 2: Turn the menus on per grid](docs/settings.png)
+*Turn the menus on per grid* Cart and catalog rule menus each have their own switch, both off after install. By default one action may change up to 50 rules, and each action is logged to a file.
 
 ![Promo Mass Actions for Magento 2, step by step](docs/flow.gif)
 
