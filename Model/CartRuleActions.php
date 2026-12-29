@@ -14,6 +14,9 @@ class CartRuleActions implements RuleActionsInterface
 {
     private const MAX_CODE_TRIES = 50;
 
+    private const LOST_MESSAGE = 'the rule has a condition that Magento cannot load (its extension was probably '
+        . 'removed). Nothing was changed, because the rule would apply without that condition.';
+
     /**
      * Fields that belong to the source rule only and must not be copied.
      */
@@ -47,18 +50,25 @@ class CartRuleActions implements RuleActionsInterface
      */
     private $logger;
 
+    /**
+     * @var LostConditions
+     */
+    private $lostConditions;
+
     public function __construct(
         RuleFactory $ruleFactory,
         RuleResource $ruleResource,
         CouponResource $couponResource,
         Json $serializer,
-        LoggerInterface $logger
+        LoggerInterface $logger,
+        LostConditions $lostConditions
     ) {
         $this->ruleFactory = $ruleFactory;
         $this->ruleResource = $ruleResource;
         $this->couponResource = $couponResource;
         $this->serializer = $serializer;
         $this->logger = $logger;
+        $this->lostConditions = $lostConditions;
     }
 
     public function setStatus(array $ruleIds, bool $active): ActionResult
@@ -75,8 +85,15 @@ class CartRuleActions implements RuleActionsInterface
                     $result->addSkipped();
                     continue;
                 }
+                $lost = $this->lostConditions->find($rule);
+                if ($lost && $active) {
+                    $result->addError($ruleId, (string)__(self::LOST_MESSAGE));
+                    continue;
+                }
                 $rule->setIsActive($active ? 1 : 0);
-                $rule->save();
+                $this->lostConditions->saveAndRestore($rule, $lost, function () use ($rule) {
+                    $rule->save();
+                });
                 $result->addDone();
             } catch (\Throwable $e) {
                 $this->logger->error($e->getMessage(), ['rule_id' => $ruleId]);
@@ -114,6 +131,10 @@ class CartRuleActions implements RuleActionsInterface
                 $source = $this->load($ruleId);
                 if ($source === null) {
                     $result->addError($ruleId, 'rule not found');
+                    continue;
+                }
+                if ($this->lostConditions->find($source)) {
+                    $result->addError($ruleId, (string)__(self::LOST_MESSAGE));
                     continue;
                 }
                 $copy = $this->buildCopy($source);

@@ -13,6 +13,9 @@ use Psr\Log\LoggerInterface;
 
 class CatalogRuleActions implements RuleActionsInterface
 {
+    private const LOST_MESSAGE = 'the rule has a condition that Magento cannot load (its extension was probably '
+        . 'removed). Nothing was changed, because the rule would apply without that condition.';
+
     /**
      * Fields that belong to the source rule only and must not be copied.
      */
@@ -46,18 +49,25 @@ class CatalogRuleActions implements RuleActionsInterface
      */
     private $logger;
 
+    /**
+     * @var LostConditions
+     */
+    private $lostConditions;
+
     public function __construct(
         CatalogRuleRepositoryInterface $ruleRepository,
         RuleFactory $ruleFactory,
         FlagFactory $flagFactory,
         Json $serializer,
-        LoggerInterface $logger
+        LoggerInterface $logger,
+        LostConditions $lostConditions
     ) {
         $this->ruleRepository = $ruleRepository;
         $this->ruleFactory = $ruleFactory;
         $this->flagFactory = $flagFactory;
         $this->serializer = $serializer;
         $this->logger = $logger;
+        $this->lostConditions = $lostConditions;
     }
 
     public function setStatus(array $ruleIds, bool $active): ActionResult
@@ -70,8 +80,15 @@ class CatalogRuleActions implements RuleActionsInterface
                     $result->addSkipped();
                     continue;
                 }
+                $lost = $this->lostConditions->find($rule);
+                if ($lost && $active) {
+                    $result->addError($ruleId, (string)__(self::LOST_MESSAGE));
+                    continue;
+                }
                 $rule->setIsActive($active ? 1 : 0);
-                $this->ruleRepository->save($rule);
+                $this->lostConditions->saveAndRestore($rule, $lost, function () use ($rule) {
+                    $this->ruleRepository->save($rule);
+                });
                 $result->addDone();
             } catch (NoSuchEntityException $e) {
                 $result->addError($ruleId, 'rule not found');
@@ -111,6 +128,10 @@ class CatalogRuleActions implements RuleActionsInterface
                 $source->load($ruleId);
                 if (!$source->getId()) {
                     $result->addError($ruleId, 'rule not found');
+                    continue;
+                }
+                if ($this->lostConditions->find($source)) {
+                    $result->addError($ruleId, (string)__(self::LOST_MESSAGE));
                     continue;
                 }
                 $copy = $this->buildCopy($source);
