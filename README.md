@@ -92,7 +92,7 @@ Admin role resources (System > Permissions > User Roles > Role Resources):
 | | |
 |---|---|
 | Magento | Open Source or Adobe Commerce 2.4.4 or later |
-| Tested on | 2.4.8 and 2.4.9. The changes in 1.0.1: 2.4.8 only |
+| Tested on | 2.4.8 and 2.4.9 |
 | PHP | 7.4 or later (any version your Magento release supports) |
 | Modules | `Magento_Backend`, `Magento_Config`, `Magento_Rule`, `Magento_SalesRule`, `Magento_CatalogRule` |
 
