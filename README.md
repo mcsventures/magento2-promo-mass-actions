@@ -19,6 +19,7 @@ Magento 2.4.9 added catalog rule controllers named `MassActivate`, `MassDeactiva
 - After Enable, Disable or Delete on catalog rules, the module sets the same `catalog_rules_dirty` flag Magento sets on save, so the grid shows the usual "Apply Rules" notice.
 - **Duplicate** creates an inactive copy named "<rule name> (copy)" with the same conditions, actions, websites, customer groups, dates, priority and discount settings. Cart rule copies also get the store labels, and their Uses counter starts at 0.
 - A copy of a Specific Coupon rule gets a new code: `TEST10` becomes `TEST10-COPY` (then `TEST10-COPY2` and so on if that code is taken). Auto generated coupons are not copied; generate new ones on the copy.
+- If a rule has a condition from an extension that was removed, Magento cannot load that condition. Disable keeps it in the database. Enable and Duplicate leave the rule unchanged and tell you why, because it would otherwise apply without the condition.
 - Rules that are already in the requested state are skipped and counted in the message ("1 rule(s) were already active.").
 - Each action has its own admin role resource, so you can let a marketing user enable and disable rules without letting them delete any.
 - A limit of 50 rules per action (configurable) keeps one request short. Saving a catalog rule takes about a second on a mid-size store, so raise it only if your PHP time limit allows.
@@ -91,7 +92,7 @@ Admin role resources (System > Permissions > User Roles > Role Resources):
 | | |
 |---|---|
 | Magento | Open Source or Adobe Commerce 2.4.4 or later |
-| Tested on | 2.4.8 and 2.4.9 |
+| Tested on | 2.4.8 and 2.4.9. The changes in 1.0.1: 2.4.8 only |
 | PHP | 7.4 or later (any version your Magento release supports) |
 | Modules | `Magento_Backend`, `Magento_Config`, `Magento_Rule`, `Magento_SalesRule`, `Magento_CatalogRule` |
 
