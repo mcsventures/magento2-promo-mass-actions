@@ -98,8 +98,9 @@ Admin role resources (System > Permissions > User Roles > Role Resources):
 
 ## Install with Composer
 
+The module is on [Packagist](https://packagist.org/packages/mconnect/module-promo-mass-actions), so Composer finds it without extra settings.
+
 ```bash
-composer config repositories.magento2-promo-mass-actions vcs https://github.com/mcsventures/magento2-promo-mass-actions
 composer require mconnect/module-promo-mass-actions:^1.0
 bin/magento module:enable Mconnect_PromoMassActions
 bin/magento setup:upgrade
